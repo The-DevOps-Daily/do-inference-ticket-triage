@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A support-ticket triage demo powered by DigitalOcean Serverless Inference."
+    >
+    <title>Triage Deck · DigitalOcean Inference Demo</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Triage Deck home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>Triage Deck</span>
+      </a>
+      <div class="platform-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        Powered by DigitalOcean Inference
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">SUPPORT OPERATIONS · AI ASSISTED</p>
+        <h1 id="page-title">Turn an incoming ticket into an actionable brief.</h1>
+        <p class="hero-copy">
+          Submit a support request. A model running on DigitalOcean Serverless Inference
+          will classify its urgency, route it, and draft a safe first response.
+        </p>
+        <div class="model-line">
+          <span>Active model</span>
+          <code id="model-name">Loading…</code>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Ticket triage workspace">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">01 · INCOMING</p>
+              <h2>Customer ticket</h2>
+            </div>
+            <button class="text-button" id="load-example" type="button">Load example</button>
+          </div>
+
+          <form id="ticket-form">
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              minlength="3"
+              maxlength="140"
+              placeholder="Unable to access production database"
+              required
+            >
+
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              minlength="20"
+              maxlength="5000"
+              rows="9"
+              placeholder="Describe what the customer reported, including impact and timing."
+              required
+            ></textarea>
+            <p class="field-note"><span id="character-count">0</span> / 5,000 characters</p>
+
+            <label for="customer-plan">Customer plan</label>
+            <select id="customer-plan" name="customer_plan">
+              <option value="starter">Starter</option>
+              <option value="business" selected>Business</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+
+            <div id="access-code-field" hidden>
+              <label for="access-code">Demo access code</label>
+              <input
+                id="access-code"
+                name="access_code"
+                type="password"
+                autocomplete="off"
+                placeholder="Required by this deployment"
+              >
+              <p class="field-note">This code protects the demo endpoint from casual misuse.</p>
+            </div>
+
+            <button class="primary-button" id="submit-button" type="submit">
+              <span class="button-label">Analyze ticket</span>
+              <span class="button-progress" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+          </form>
+        </article>
+
+        <article class="panel result-panel" aria-live="polite" aria-busy="false">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">02 · TRIAGED</p>
+              <h2>Operations brief</h2>
+            </div>
+            <span class="latency" id="latency" hidden></span>
+          </div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="signal" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3>Ready for a ticket</h3>
+            <p>The structured analysis will appear here after inference completes.</p>
+          </div>
+
+          <div class="error-state" id="error-state" role="alert" hidden>
+            <p class="error-kicker">REQUEST NOT COMPLETED</p>
+            <h3>Inference needs attention</h3>
+            <p id="error-message"></p>
+          </div>
+
+          <div class="analysis" id="analysis" hidden>
+            <div class="classification-row">
+              <div>
+                <span class="result-label">Urgency</span>
+                <span class="pill" id="urgency"></span>
+              </div>
+              <div>
+                <span class="result-label">Category</span>
+                <strong id="category"></strong>
+              </div>
+              <div>
+                <span class="result-label">Sentiment</span>
+                <strong id="sentiment"></strong>
+              </div>
+            </div>
+
+            <section class="result-block">
+              <span class="result-label">Summary</span>
+              <p id="summary"></p>
+            </section>
+
+            <section class="result-block">
+              <span class="result-label">Suggested tags</span>
+              <div class="tag-list" id="tags"></div>
+            </section>
+
+            <section class="result-block action-block">
+              <span class="result-label">Recommended action</span>
+              <p id="recommended-action"></p>
+            </section>
+
+            <section class="result-block response-block">
+              <div class="response-heading">
+                <span class="result-label">Draft response</span>
+                <button class="copy-button" id="copy-response" type="button">Copy</button>
+              </div>
+              <p id="draft-response"></p>
+            </section>
+
+            <p class="usage-line" id="usage-line"></p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Demo output should be reviewed by a human before it is used with a customer.</p>
+    </footer>
+  </body>
+</html>

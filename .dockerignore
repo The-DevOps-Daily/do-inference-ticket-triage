@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.pytest_cache
+.ruff_cache
+.terraform
+.venv
+__pycache__
+*.egg-info
+*.pyc
+docs
+terraform
+tests

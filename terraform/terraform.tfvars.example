@@ -1,0 +1,5 @@
+github_repo = "The-DevOps-Daily/do-inference-ticket-triage"
+
+# Use environment variables for real secrets instead of committing them here.
+# inference_key   = "your-model-access-key"
+# app_access_token = "a-random-demo-access-code"
